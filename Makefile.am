@@ -32,7 +32,7 @@ circuslinux_SOURCES = circuslinux.c
 circuslinux_CFLAGS  = CFLAGS
 circuslinux_LIBS    = LIBS
 
-docdir = /usr/doc/$(PACKAGE)-$(VERSION)
+docdir = $(prefix)/share/doc/$(PACKAGE)-$(VERSION)
 
 doc_DATA = AUTHORS.txt \
 	   COPYING.txt \
@@ -40,7 +40,8 @@ doc_DATA = AUTHORS.txt \
            CHANGES.txt \
 	   FAQ.txt \
 	   README.txt \
-	   README-SDL.txt
+	   README-SDL.txt \
+	   TODO.txt
 
 # Other files to be in source build
 EXTRA_DIST = autogen.sh \
@@ -51,13 +52,14 @@ EXTRA_DIST = autogen.sh \
 	   FAQ.txt \
 	   README.txt \
 	   Makefile-win32 \
-	   README-SDL.txt
+	   README-SDL.txt \
+	   TODO.txt
 
 SUBDIRS = data
 
 
 uninstall-local:
-	rm -rf /usr/doc/$(PACKAGE)-$(VERSION)
+	rm -rf $(prefix)/share/doc/$(PACKAGE)-$(VERSION)
 
 # Main executable:
 #circuslinux:	circuslinux.o

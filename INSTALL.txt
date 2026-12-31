@@ -4,9 +4,9 @@ by Bill Kendrick
 bill@newbreedsoftware.com
 http://www.newbreedsoftware.com/circus-linux/
 
-Version 1.0.0
+Version 1.0.3
 
-May 28, 2000
+April 28, 2001
 
 
 GENERAL REQUIREMENTS
@@ -15,7 +15,7 @@ GENERAL REQUIREMENTS
   CONTROLS
   --------
     The game is controlled using a mouse.  It can be played with either
-    a mouse, a joystick or the keyboard.
+    a mouse, a joystick, a real Atari paddle, or the keyboard.
 
     (Note: Joystick code requires version 1.1.x of Simple DirectMedia Layer
     or higher.  The Windows release uses 1.0.8, which does not include
@@ -65,9 +65,10 @@ INSTALLING UNDER LINUX/UNIX
     ./configure
 
 
-  To compile circuslinux with joystick support, make sure you have a version
-  of SDL that supports joystick (1.1.2 and above).  When you run
-  "./configure," do it like this:
+  To compile circuslinux with joystick support (required for playing the game
+  with either a PC joystick, or an Atari paddle connected to the PC's
+  joystick port), make sure you have a version of SDL that supports joystick
+  (1.1.2 and above).  When you run "./configure," do it like this:
 
     ./configure --enable-joystick
 

@@ -4,6 +4,31 @@ by Bill Kendrick
 bill@newbreedsoftware.com
 http://www.newbreedsoftware.com/circus-linux/
 
+1.0.3 - April 28, 2001
+----------------------
+  * Added support for real Atari 2600 paddles (connected to the PC joystick
+    port).  Atari paddles are calibrated slightly different, and are also
+    reversed.  Thanks to Mark Kim for building the paddle adapter for me!
+
+1.0.2 - August 5, 2000
+----------------------
+  * You can now press the [G] key to toggle mouse-grabbing (that is,
+    whether the mouse pointer is trapped within the window or not).
+    Clement Bourdarias <cbour@cybercable.tm.fr>
+
+  * Audio is now opened at 44.1Khz (so it sounds better, and works better
+    under MacOS).
+    Darrell Walisser <dwaliss1@purdue.edu>
+
+  * MacOS version of 1.0.1 released (with above fix).
+    Darrell Walisser <dwaliss1@purdue.edu>
+
+1.0.1 - June 4, 2000
+--------------------
+  * Makefile.am tweaks: Documents now installed into "$(prefix)/share/doc/",
+    instead of "/usr/doc/";  Data file permissions set to 755. (Still no good!)
+    Martin Willemoes Hansen <mwh@stampede.org>
+
 1.0.0 - May 29, 2000
 --------------------
   * Makefile.am and data/Makefile.am tweaks.

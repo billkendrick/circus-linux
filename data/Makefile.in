@@ -84,9 +84,9 @@ GZIP_ENV = --best
 all: all-redirect
 .SUFFIXES:
 $(srcdir)/Makefile.in: Makefile.am $(top_srcdir)/configure.in $(ACLOCAL_M4) 
-	cd $(top_srcdir) && $(AUTOMAKE) --foreign data/Makefile
+	cd $(top_srcdir) && $(AUTOMAKE) --foreign --include-deps data/Makefile
 
-Makefile: $(srcdir)/Makefile.in  $(top_builddir)/config.status $(BUILT_SOURCES)
+Makefile: $(srcdir)/Makefile.in  $(top_builddir)/config.status
 	cd $(top_builddir) \
 	  && CONFIG_FILES=$(subdir)/$@ CONFIG_HEADERS= $(SHELL) ./config.status
 
@@ -99,15 +99,10 @@ distdir = $(top_builddir)/$(PACKAGE)-$(VERSION)/$(subdir)
 subdir = data
 
 distdir: $(DISTFILES)
-	here=`cd $(top_builddir) && pwd`; \
-	top_distdir=`cd $(top_distdir) && pwd`; \
-	distdir=`cd $(distdir) && pwd`; \
-	cd $(top_srcdir) \
-	  && $(AUTOMAKE) --include-deps --build-dir=$$here --srcdir-name=$(top_srcdir) --output-dir=$$top_distdir --foreign data/Makefile
 	@for file in $(DISTFILES); do \
 	  d=$(srcdir); \
 	  if test -d $$d/$$file; then \
-	    cp -pr $$/$$file $(distdir)/$$file; \
+	    cp -pr $$d/$$file $(distdir)/$$file; \
 	  else \
 	    test -f $(distdir)/$$file \
 	    || ln $$d/$$file $(distdir)/$$file 2> /dev/null \
@@ -179,15 +174,14 @@ mostlyclean distclean maintainer-clean
 install:
 	$(SHELL) ./../mkinstalldirs $(pkgdatadir)
 	$(SHELL) ./../mkinstalldirs $(pkgdatadir)/data
-	cp -r images $(pkgdatadir)/data/
-	cp -r music  $(pkgdatadir)/data/
-	cp -r sounds $(pkgdatadir)/data/
+	cp -r images music sounds $(pkgdatadir)/data/
+	chmod -R 755 $(pkgdatadir)
 
 # Directories in EXTRA_DIST doen't work?
 dist-hook:
-	cp -r images $(distdir)
-	cp -r music  $(distdir)
-	cp -r sounds  $(distdir)
+	cp -r -p images $(distdir)
+	cp -r -p music  $(distdir)
+	cp -r -p sounds  $(distdir)
 
 uninstall:
 	@echo "Removing $(pkgdatadir) ..."

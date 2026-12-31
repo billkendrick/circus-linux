@@ -4,9 +4,9 @@ by Bill Kendrick
 bill@newbreedsoftware.com
 http://www.newbreedsoftware.com/circus-linux/
 
-Version 1.0.0
+Version 1.0.3
 
-May 29, 2000
+April 28, 2001
 
 
 CREDITS

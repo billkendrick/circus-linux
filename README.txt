@@ -4,9 +4,9 @@ by Bill Kendrick
 bill@newbreedsoftware.com
 http://www.newbreedsoftware.com/circus-linux/
 
-Version 1.0.0
+Version 1.0.3
 
-May 29, 2000
+April 28, 2001
 
 
 DESCRIPTION
@@ -33,6 +33,7 @@ DOCUMENTATION
     INSTALL.txt    - Instructions on requirements, compiling and installing.
     README.txt     - (This file.)  Game story, usage, rules and controls.
     FAQ.txt        - A list of Frequently Asked Questions and their answers.
+    TODO.txt       - A list of things left to do to make this game perfect!
 
 
 RUNNING THE GAME
@@ -72,6 +73,9 @@ RUNNING THE GAME
                             as opposed to the default mode, where the analog
                             position of the joystick is used literally.)
                             Useful for playing with a digital gamepad.
+
+      --paddle            - For using real Atari 2600 paddles connected to
+                            a your PC's joystick port.
 
       --help              - Display a help message summarizing command-line
                             options, copyright, and game controls.
@@ -199,6 +203,7 @@ PLAYING THE GAME
       Mouse:     Click a mouse button
       Keyboard:  Press RETURN, ALT or SHIFT
       Joystick:  Press a fire button
+      Paddle:    Press the fire button
     
     A clown will appear on either the far left or far right of the screen,
     above one of the two pink rubber bouncers.  He'll bounce one the bouncer
@@ -230,10 +235,23 @@ PLAYING THE GAME
       Mouse:     Click a mouse button
       Keyboard:  Press RETURN, ALT or SHIFT
       Joystick:  Press a fire button
+      Paddle:    Press the fire button
     
     This causes the low and high ends of the teeter-totter to change
     places, useful when the teeter-totter is at a far side of the screen
     and the low end is on the outside.
+
+  Grabbing the Mouse
+  ------------------
+    If you're playing in windowed-mode (ie, not full-screen mode), and you
+    wish the mouse pointer to be 'trapped' within the Circus Linux! window,
+    you can do so by turning "Mouse Grabbing" on.
+
+    To do this, press the [G] key.  The mouse will no longer be able to
+    go outside of the game window.  (When you exit the game and see the
+    final score screen, the mouse will be released.)
+
+    To turn mouse grabbing back off, just press the [G] key again.
 
   Pausing
   -------
@@ -316,7 +334,8 @@ OPTIONS FILE
   When Circus Linux! starts up, it looks for an options file.
 
   Under Linux, this file is ".circuslinux" in your home directory ($HOME).
-  Under Windows, this file is "circuslinux.dat" in the Circus Linux! folder.
+  Under Windows and MacOS, this file is "circuslinux.dat" in
+  Circus Linux!'s folder.
 
   This file records high score scores and initials, and volume settings.
 

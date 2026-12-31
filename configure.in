@@ -3,7 +3,7 @@ AC_INIT(README.txt)
 
 
 dnl Setup for automake
-AM_INIT_AUTOMAKE(circuslinux,1.0.0)
+AM_INIT_AUTOMAKE(circuslinux,1.0.2)
 
 dnl Detect host info
 AC_CANONICAL_HOST

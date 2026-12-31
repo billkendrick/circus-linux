@@ -4,14 +4,36 @@ by Bill Kendrick
 bill@newbreedsoftware.com
 http://www.newbreedsoftware.com/circus-linux/
 
-Version 1.0.0
+Version 1.0.3
 
-May 28, 2000
+April 28, 2001
 
 
 GENERAL PROBLEMS:
 
 -----------------------------------------------------------------------------
+
+PROBLEM:
+I want the mouse pointer to stay within the window.
+
+  SOLUTION:
+  During the game, press the [G] key to turn mouse-grabbing on.
+  (You can press it again to turn it off.)
+
+----------------------------------------------------------------------------
+
+PROBLEM:
+My mouse is gone!
+
+  CAUSE:
+  "Mouse-grabbing" is on.  The mouse pointer (which, by the way, is
+  invisible) cannot be removed from the window.
+
+  SOLUTION:
+  Press the [G] key to turn mouse-grabbing back off.
+  (You can press it again to turn it back on, if you like).
+
+----------------------------------------------------------------------------
 
 PROBLEM:
 When using a joystick, the teeter-totter jumps between the left, middle and
@@ -23,6 +45,18 @@ right positions, instead of moving smoothly.
 
     SOLUTION:
     Use the "--digital" option when you start the program.
+
+-----------------------------------------------------------------------------
+
+PROBLEM:
+When using real Atari paddles, the teeter-totter moves the opposite direction
+and doesn't go all the way to the edges.
+
+  CAUSE:
+  Atari 2600 paddles are calibrated differently.
+
+    SOLUTION:
+    Use the "--paddle" option when you start th eprogram.
 
 -----------------------------------------------------------------------------
 

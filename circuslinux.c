@@ -12,7 +12,7 @@
   bill@newbreedsoftware.com
   http://www.newbreedsoftware.com/
   
-  December 11, 1999 - May 29, 2000
+  December 11, 1999 - April 28, 2001
 */
 
 
@@ -440,6 +440,7 @@ void getinitials(void);
 /* Global variables: */
 
 int use_sound, use_fullscreen, use_low, use_joystick, use_joy_analog,
+  use_paddle,
   num_rects, num_players, coop, barriers, bouncy, clearall, sfx_vol, music_vol,
   has_highscore, highscore_index, show_highscores, highscore_effect;
 SDL_Surface * screen;
@@ -457,6 +458,7 @@ int score[2], lives[2];
 int highscore[8];
 char highscorer[8][4];
 char username_initials[3];
+int mouse_grabbed;
 
 
 #ifndef NOSOUND
@@ -479,6 +481,7 @@ int main(int argc, char * argv[])
   
   use_sound = 1;
   use_joystick = 1;
+  use_paddle = 0;
   use_joy_analog = 1;
   use_fullscreen = 0;
   use_low = 0;
@@ -494,6 +497,9 @@ int main(int argc, char * argv[])
       else if (strcmp(argv[i], "--digital") == 0 ||
 	  strcmp(argv[i], "-d") == 0)
 	use_joy_analog = 0;
+      else if (strcmp(argv[i], "--paddle") == 0 ||
+          strcmp(argv[i], "-p") == 0)
+        use_paddle = 1;
       else if (strcmp(argv[i], "--low") == 0 ||
 	       strcmp(argv[i], "-l") == 0)
 	use_low = 1;
@@ -752,6 +758,7 @@ int game(void)
   teeter_sound = 0;
   mouse_x = 0;
   mouse_y = 0;
+  mouse_grabbed = 0;
   
   bouncers[0] = 0;
   bouncers[1] = 0;
@@ -977,6 +984,21 @@ int game(void)
 		  
 		  fire = 1;
 		}
+	      else if (key == SDLK_g)
+		{
+		  /* Toggle mouse grabbing: */
+		  
+		  if (mouse_grabbed == 0)
+		    {
+		      SDL_WM_GrabInput(SDL_GRAB_ON);
+		      mouse_grabbed = 1;
+		    }
+		  else
+		    {
+		      SDL_WM_GrabInput(SDL_GRAB_OFF);
+		      mouse_grabbed = 0;
+		    }
+		}
 	    }
 	  else if (event.type == SDL_MOUSEMOTION)
 	    {
@@ -997,10 +1019,21 @@ int game(void)
 	      if (use_joy_analog)
 		{
 		  /* Analog: */
-		  
+ 
 		  if (event.jaxis.axis == 0)
 		    {
-		      teeter_x = ((event.jaxis.value + 32768) / 68) - 48;
+                      if (!use_paddle)
+                      {
+                        /* Regular controller: */
+
+  		        teeter_x = ((event.jaxis.value + 32768) / 68) - 48;
+                      }
+                      else
+                      {
+                        /* Paddle controller: */
+
+                        teeter_x = (-event.jaxis.value / 68) + 32;
+                      }
 		      
 		      if (teeter_x < 32)
 			teeter_x = 32;
@@ -1762,6 +1795,12 @@ int game(void)
 #endif
     }
   while (done == 0 && quit == 0);
+
+  
+  /* Ungrab mouse: */
+  
+  if (mouse_grabbed == 1)
+    SDL_WM_GrabInput(SDL_GRAB_OFF);
   
   
   /* Stop music and sounds: */
@@ -2770,10 +2809,10 @@ void setup(void)
 #ifndef NOSOUND
   if (use_sound == 1)
     {
-      if (Mix_OpenAudio(11025, AUDIO_S16, 2, 512) < 0)
+      if (Mix_OpenAudio(44100, AUDIO_S16, 2, 256) < 0)
         {
           fprintf(stderr,
-                  "\nWarning: I could not set up audio for 11025 Hz "
+                  "\nWarning: I could not set up audio for 44100 Hz "
                   "16-bit stereo.\n"
                   "The Simple DirectMedia error that occured was:\n"
                   "%s\n\n", SDL_GetError());
@@ -3370,6 +3409,8 @@ void usage(int ret)
 #ifdef JOY_YES
 	  "  --digital       - Joystick will be seen as a digital game pad, not analog.\n"
 	  "                    (Also \"-d\")\n"
+	  "  --paddle        - Joystick will be seen as a real Atari paddle.\n"
+          "                    (Also \"-p\")\n"
 #endif
 	  "  --low           - Use less graphics to work on lower-end hardware.\n"
 	  "                    (Also \"-l\")\n"
